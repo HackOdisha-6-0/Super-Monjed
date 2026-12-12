@@ -122,6 +122,7 @@ Super MONJED includes a `/swarm` mission-control page and backend APIs:
 - `GET /swarm/status` — reports swarm health and available agents
 - `GET /swarm/tasks` — lists active mission tasks
 - `POST /swarm/tasks` — creates a coordinated mission
+- Live static route: `/#/swarm`
 
 The swarm separates responsibilities across coordinator, risk, health, rescue, and communications agents. The initial implementation provides auditable task orchestration and parallel CI validation; it does not execute autonomous real-world medical or emergency actions.
 
