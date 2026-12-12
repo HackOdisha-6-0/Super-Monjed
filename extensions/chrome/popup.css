@@ -1,0 +1,18 @@
+* { box-sizing: border-box; }
+body { width: 340px; margin: 0; background: #0b1220; color: #e8eef8; font-family: Arial, sans-serif; }
+header { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-bottom: 1px solid #2a3548; }
+.brand { display: flex; align-items: center; gap: 8px; font-size: 12px; letter-spacing: .08em; }
+.mark { width: 16px; height: 16px; border: 4px solid #3b82f6; border-radius: 50%; box-shadow: 0 0 12px #3b82f6; }
+.status { color: #2dd4bf; font-size: 10px; text-transform: uppercase; }
+main { padding: 14px 16px 16px; }
+label { display: grid; gap: 6px; color: #8896ab; font-size: 11px; }
+input, textarea, select, button { width: 100%; border: 1px solid #2a3548; border-radius: 7px; background: #121a2b; color: #e8eef8; font: inherit; }
+input, select { height: 38px; padding: 0 10px; }
+textarea { height: 72px; resize: none; padding: 9px 10px; }
+button { height: 40px; border: 0; background: #3b82f6; color: white; font-weight: 700; cursor: pointer; }
+.metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
+.metrics div { display: grid; gap: 3px; border: 1px solid #2a3548; border-radius: 8px; padding: 9px; background: #121a2b; text-align: center; }
+.metrics strong { color: #60a5fa; font-size: 18px; }
+.metrics span { color: #8896ab; font-size: 10px; }
+form { display: grid; gap: 8px; }
+#message { min-height: 16px; margin-top: 8px; color: #b8c4d8; font-size: 11px; }

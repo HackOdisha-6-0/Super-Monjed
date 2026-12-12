@@ -128,6 +128,16 @@ The swarm separates responsibilities across coordinator, risk, health, rescue, a
 
 The GitHub Actions workflow runs frontend build, frontend lint, and backend startup checks as parallel jobs before deployment.
 
+### Swarm Extensions
+
+Super MONJED now includes installable Chrome and VS Code swarm clients:
+
+- `extensions/chrome` — Manifest V3 browser popup for live API status and mission launch
+- `extensions/vscode` — VS Code commands for mission creation, status checks, and dashboard access
+- Live `/swarm/fleet` API for connected robots, drones, volunteers, and medical units
+
+See [the extension setup guide](./extensions/README.md).
+
 ## Getting Started
 
 ### Backend

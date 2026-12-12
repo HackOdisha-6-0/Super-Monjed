@@ -4,13 +4,14 @@ import {
   Bot,
   CheckCircle2,
   HeartPulse,
-  Radio,
+  MapPin,
+  Rocket,
   Shield,
   Siren,
   Users,
   Zap,
 } from "lucide-react";
-import { API_BASE_URL, request } from "../lib/api.js";
+import { request } from "../lib/api.js";
 
 const DEMO_AGENTS = [
   { id: "coordinator", name: "Mission Coordinator", role: "Decomposes objectives and assigns work", status: "active", icon: Bot },
@@ -23,6 +24,7 @@ const DEMO_AGENTS = [
 export default function SwarmPage() {
   const [agents, setAgents] = useState(DEMO_AGENTS);
   const [tasks, setTasks] = useState([]);
+  const [fleet, setFleet] = useState([]);
   const [title, setTitle] = useState("");
   const [objective, setObjective] = useState("");
   const [priority, setPriority] = useState("normal");
@@ -31,9 +33,10 @@ export default function SwarmPage() {
 
   async function loadSwarm() {
     try {
-      const [status, taskData] = await Promise.all([
+      const [status, taskData, fleetData] = await Promise.all([
         request("/swarm/status"),
         request("/swarm/tasks"),
+        request("/swarm/fleet"),
       ]);
       setAgents(
         (status.agents || DEMO_AGENTS).map((agent) => ({
@@ -43,6 +46,7 @@ export default function SwarmPage() {
         }))
       );
       setTasks(taskData.tasks || []);
+      setFleet(fleetData.fleet || []);
       setError("");
     } catch {
       setError("Live swarm API unavailable. Showing local mission-control preview.");
@@ -112,7 +116,7 @@ export default function SwarmPage() {
             ["Agents", agents.length, Users],
             ["Active", agents.filter((agent) => agent.status === "active").length, Activity],
             ["Parallel tasks", tasks.filter((task) => task.status === "executing").length, Bot],
-            ["API", API_BASE_URL.includes("127.0.0.1") ? "Local" : "Connected", Radio],
+            ["Fleet", fleet.length, Rocket],
           ].map(([label, value, Icon]) => (
             <div key={label} className="rounded-xl border border-line bg-night p-4">
               <Icon size={18} className="text-teal" />
@@ -191,6 +195,37 @@ export default function SwarmPage() {
               Launch parallel mission
             </button>
           </form>
+        </div>
+      </section>
+
+      <section className="mt-8">
+        <div className="flex items-end justify-between gap-3">
+          <div>
+            <p className="font-mono text-[10px] tracking-[0.18em] text-teal">
+              LIVE RESPONSE FLEET
+            </p>
+            <h2 className="mt-1 font-display text-2xl font-bold">Connected units</h2>
+          </div>
+          <span className="rounded-full border border-teal/30 bg-teal/10 px-3 py-1 font-mono text-[9px] uppercase tracking-widest text-teal">
+            swarm-linked
+          </span>
+        </div>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {fleet.map((unit) => (
+            <article key={unit.id} className="rounded-xl border border-line bg-panel p-5">
+              <div className="flex items-start justify-between">
+                <Rocket size={21} className="text-amber" />
+                <span className="font-mono text-[9px] uppercase tracking-widest text-teal">
+                  {unit.status}
+                </span>
+              </div>
+              <h3 className="mt-3 font-display font-bold">{unit.name}</h3>
+              <p className="mt-2 flex items-center gap-1 text-xs text-slate">
+                <MapPin size={12} />
+                {unit.zone} · {unit.unit_type} · {unit.health}% ready
+              </p>
+            </article>
+          ))}
         </div>
       </section>
 

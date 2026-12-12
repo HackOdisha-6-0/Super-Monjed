@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="popup.css" />
+    <title>Super MONJED Swarm</title>
+  </head>
+  <body>
+    <header>
+      <div class="brand"><span class="mark"></span><strong>SUPER MONJED</strong></div>
+      <span id="apiStatus" class="status">connecting</span>
+    </header>
+    <main>
+      <label>
+        API endpoint
+        <input id="apiUrl" value="http://127.0.0.1:8000" />
+      </label>
+      <div class="metrics">
+        <div><strong id="agentCount">-</strong><span>Agents</span></div>
+        <div><strong id="taskCount">-</strong><span>Missions</span></div>
+        <div><strong id="fleetCount">-</strong><span>Fleet</span></div>
+      </div>
+      <form id="missionForm">
+        <input id="title" placeholder="Mission title" required minlength="3" />
+        <textarea id="objective" placeholder="Mission objective" required minlength="3"></textarea>
+        <select id="priority">
+          <option value="normal">Normal priority</option>
+          <option value="high">High priority</option>
+          <option value="critical">Critical priority</option>
+        </select>
+        <button type="submit">Launch swarm mission</button>
+      </form>
+      <div id="message"></div>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
