@@ -86,7 +86,7 @@ export default function AppLayout() {
               className="justify-self-start shrink-0"
               aria-label="MONJED"
             >
-              <MonjedLogo size="sm" tone="dark" />
+              <MonjedLogo size="sm" tone="dark" superBrand />
             </Link>
 
             <nav className="justify-self-center flex items-center gap-1 sm:gap-5 text-sm text-mist">

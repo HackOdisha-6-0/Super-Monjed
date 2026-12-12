@@ -34,7 +34,7 @@ export default function MonjedBot({ className = "", reduced = false }) {
             }`}
           />
           <img
-            src="/logo.svg"
+            src={`${import.meta.env.BASE_URL}logo.svg`}
             alt=""
             width={64}
             height={64}

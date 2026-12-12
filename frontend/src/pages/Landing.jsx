@@ -195,7 +195,7 @@ const ALERTS = {
   },
 };
 
-const NEPAL_BEFORE_AFTER = "/media/nepal-before-after.jpg";
+const NEPAL_BEFORE_AFTER = `${import.meta.env.BASE_URL}media/nepal-before-after.jpg`;
 
 const DISASTER_IMAGES = [
   {
@@ -324,7 +324,7 @@ export default function Landing() {
         <div className="relative flex-1 mx-auto w-full max-w-6xl px-5 sm:px-8 pt-16 pb-14 grid md:grid-cols-2 gap-12 items-center">
           <div className="max-w-2xl">
             <Reveal>
-              <MonjedLogo size="xl" tone="light" />
+              <MonjedLogo size="xl" tone="light" superBrand />
               <p className="mt-4 font-mono text-xs sm:text-sm tracking-[0.2em] text-amber-bright">
                 MULTI-HAZARD · LIVE DATA · 20+ COUNTRIES
               </p>

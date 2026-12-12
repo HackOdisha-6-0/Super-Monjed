@@ -8,6 +8,7 @@ export default function MonjedLogo({
   tone = "inherit",
   className = "",
   showWordmark = true,
+   superBrand = false,
 }) {
   const dims = {
     sm: { mark: 28, text: "text-lg", gap: "gap-2" },
@@ -29,7 +30,7 @@ export default function MonjedLogo({
       aria-label="MONJED"
     >
       <img
-        src="/logo.svg"
+        src={`${import.meta.env.BASE_URL}logo.svg`}
         alt=""
         width={dims.mark}
         height={dims.mark}
@@ -40,7 +41,14 @@ export default function MonjedLogo({
         <span
           className={`font-display font-bold tracking-tight leading-none ${dims.text} ${textTone}`}
         >
-          MONJED
+          {superBrand ? (
+            <>
+              <span className="text-amber-bright">SUPER</span>{" "}
+              MONJED
+            </>
+          ) : (
+            "MONJED"
+          )}
         </span>
       ) : null}
     </span>

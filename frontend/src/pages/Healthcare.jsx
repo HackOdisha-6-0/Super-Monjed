@@ -92,6 +92,25 @@ export default function HealthcarePage() {
 
   return (
     <div className="mx-auto max-w-6xl px-5 sm:px-8 py-8 pb-16">
+      <div className="mb-8 grid overflow-hidden rounded-2xl border border-line bg-panel lg:grid-cols-[1.15fr_0.85fr]">
+        <img
+          src={`${import.meta.env.BASE_URL}media/healthcare-digital.jpg`}
+          alt="Healthcare professional using digital medical technology"
+          className="h-64 w-full object-cover lg:h-full"
+        />
+        <div className="flex flex-col justify-center p-6 sm:p-8">
+          <p className="font-mono text-[10px] tracking-[0.18em] text-teal">
+            HEALTH + HAZARD RESPONSE
+          </p>
+          <h2 className="mt-3 font-display text-2xl font-bold sm:text-3xl">
+            Guidance designed for fast decisions
+          </h2>
+          <p className="mt-3 text-sm leading-6 text-slate">
+            Access offline protocol summaries, red-flag warnings, and emergency
+            numbers inside the same MONJED mission-control interface.
+          </p>
+        </div>
+      </div>
       <div className="rounded-2xl border border-line bg-panel p-6 sm:p-8">
         <div className="flex items-start justify-between gap-4">
           <div>
@@ -158,6 +177,13 @@ export default function HealthcarePage() {
 
       <section className="mt-8">
         <h2 className="font-display text-2xl font-bold">Health services</h2>
+        <figure className="mt-4 overflow-hidden rounded-xl border border-line bg-panel">
+          <img
+            src={`${import.meta.env.BASE_URL}media/healthcare-stethoscope.jpg`}
+            alt="Clinician using a stethoscope with digital health indicators"
+            className="h-56 w-full object-cover sm:h-72"
+          />
+        </figure>
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {SERVICES.map(({ title, detail, icon: Icon }) => (
             <div key={title} className="rounded-xl border border-line bg-panel p-5">
