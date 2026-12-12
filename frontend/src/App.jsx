@@ -18,6 +18,7 @@ import AdminLoginPage from "./pages/AdminLogin.jsx";
 import AdminPage from "./pages/Admin.jsx";
 import RescueRobotPage from "./pages/RescueRobot.jsx";
 import HealthcarePage from "./pages/Healthcare.jsx";
+import SwarmPage from "./pages/Swarm.jsx";
 import NotFoundPage from "./pages/NotFound.jsx";
 
 const MEMBER_ROLES = ["user", "citizen", "volunteer", "admin"];
@@ -55,6 +56,7 @@ export default function App() {
               {/* Help is public (no login required) */}
               <Route path="/help" element={<HelpPage />} />
               <Route path="/healthcare" element={<HealthcarePage />} />
+              <Route path="/swarm" element={<SwarmPage />} />
 
               <Route element={<ProtectedRoute roles={MEMBER_ROLES} />}>
                 <Route path="/map" element={<MapPage />} />

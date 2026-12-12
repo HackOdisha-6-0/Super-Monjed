@@ -32,6 +32,7 @@ Super MONJED combines the MONJED disaster-resilience platform with healthcare fe
 - Red-flag warnings and African emergency numbers
 - Doctor, prescription, pharmacy, laboratory, radiology, maternal, and child-care service cards
 - JWT authentication and OTP verification
+- Parallel agent-swarm mission control at `/swarm`
 
 ## Technology Stack
 
@@ -113,6 +114,18 @@ Visit `/healthcare` for:
 - Doctor, prescription, pharmacy, laboratory, radiology, maternal, and child-care service cards
 
 The initial integration uses static, auditable local guidance. It does not send symptoms to an external service or expose third-party API keys.
+
+## Agent Swarm
+
+Super MONJED includes a `/swarm` mission-control page and backend APIs:
+
+- `GET /swarm/status` — reports swarm health and available agents
+- `GET /swarm/tasks` — lists active mission tasks
+- `POST /swarm/tasks` — creates a coordinated mission
+
+The swarm separates responsibilities across coordinator, risk, health, rescue, and communications agents. The initial implementation provides auditable task orchestration and parallel CI validation; it does not execute autonomous real-world medical or emergency actions.
+
+The GitHub Actions workflow runs frontend build, frontend lint, and backend startup checks as parallel jobs before deployment.
 
 ## Getting Started
 

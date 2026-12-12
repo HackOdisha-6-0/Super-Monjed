@@ -33,6 +33,7 @@ from app.routers.sms import router as sms_router
 
 from app.routers import users
 from app.routers import auth
+from app.routers import swarm
 
 from database.connection import (
     DB_NAME,
@@ -168,6 +169,7 @@ app.include_router(rescue_robot_router)
 app.include_router(sms_router)
 app.include_router(users.router)
 app.include_router(auth.router)
+app.include_router(swarm.router)
 
 
 # ============================================================

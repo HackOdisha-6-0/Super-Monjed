@@ -8,6 +8,7 @@ import UserProfileMenu from "./UserProfileMenu.jsx";
 const PUBLIC_NAV = [
   { to: "/map", label: "Map" },
   { to: "/healthcare", label: "Healthcare" },
+  { to: "/swarm", label: "Swarm" },
 ];
 
 const MEMBER_NAV = [
