@@ -1,9 +1,11 @@
 import { Outlet, Link, NavLink, useLocation } from "react-router-dom";
-import { LogIn } from "lucide-react";
+import { LogIn, Menu, X } from "lucide-react";
+import { useEffect, useState } from "react";
 import { useAuth } from "../lib/auth.jsx";
 import MonjedLogo from "./MonjedLogo.jsx";
 import BackNav from "./BackNav.jsx";
 import UserProfileMenu from "./UserProfileMenu.jsx";
+import ThemeToggle from "./ThemeToggle.jsx";
 
 const PUBLIC_NAV = [
   { to: "/map", label: "Map" },
@@ -44,6 +46,11 @@ function logoHome(session) {
 export default function AppLayout() {
   const { session, isSignedIn } = useAuth();
   const location = useLocation();
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [location.pathname]);
 
   const onHelp = location.pathname.startsWith("/help");
 
@@ -80,25 +87,25 @@ export default function AppLayout() {
     <div className="min-h-screen bg-night text-bone flex flex-col">
       <header className="sticky top-0 z-40 border-b border-line bg-panel/90 backdrop-blur">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <div className="relative grid grid-cols-[1fr_auto_1fr] items-center h-14 gap-2">
+          <div className="relative grid grid-cols-[1fr_auto] md:grid-cols-[1fr_auto_1fr] items-center h-14 gap-2">
             <Link
               to={logoHome(session)}
               className="justify-self-start shrink-0"
-              aria-label="MONJED"
+              aria-label="Super MONJED"
             >
               <MonjedLogo size="sm" tone="dark" superBrand />
             </Link>
 
-            <nav className="justify-self-center flex items-center gap-1 sm:gap-5 text-sm text-mist">
+            <nav className="hidden md:flex justify-self-center items-center gap-1 sm:gap-5 text-sm text-mist">
               {navLinks.map((l) => (
                 <NavLink
                   key={l.to}
                   to={l.to}
                   className={({ isActive }) =>
-                    `px-2 sm:px-1 py-1 rounded-md transition-colors whitespace-nowrap ${
+                    `px-2 sm:px-2 py-1.5 rounded-md transition-colors whitespace-nowrap ${
                       isActive
-                        ? "text-bone font-semibold"
-                        : "hover:text-bone"
+                        ? "text-bone font-semibold bg-raised"
+                        : "hover:text-bone hover:bg-raised/60"
                     }`
                   }
                 >
@@ -107,7 +114,8 @@ export default function AppLayout() {
               ))}
             </nav>
 
-            <div className="justify-self-end flex items-center gap-3">
+            <div className="justify-self-end flex items-center gap-2">
+              <ThemeToggle />
               {simpleSignIn ? (
                 <Link
                   to="/login"
@@ -120,9 +128,39 @@ export default function AppLayout() {
               ) : (
                 !hideAuthMenu && <UserProfileMenu />
               )}
+              <button
+                type="button"
+                onClick={() => setMenuOpen((open) => !open)}
+                className="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-md border border-line text-mist hover:text-bone hover:bg-raised"
+                aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+                aria-expanded={menuOpen}
+              >
+                {menuOpen ? <X size={18} /> : <Menu size={18} />}
+              </button>
             </div>
           </div>
         </div>
+        {menuOpen && (
+          <nav className="md:hidden border-t border-line bg-panel px-5 py-3">
+            <div className="mx-auto flex max-w-6xl flex-col gap-1">
+              {navLinks.map((link) => (
+                <NavLink
+                  key={link.to}
+                  to={link.to}
+                  className={({ isActive }) =>
+                    `rounded-md px-3 py-2 text-sm ${
+                      isActive
+                        ? "bg-raised font-semibold text-bone"
+                        : "text-mist hover:bg-raised/60 hover:text-bone"
+                    }`
+                  }
+                >
+                  {link.label}
+                </NavLink>
+              ))}
+            </div>
+          </nav>
+        )}
       </header>
 
       <main className="flex-1">
