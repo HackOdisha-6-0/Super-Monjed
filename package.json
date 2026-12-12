@@ -1,0 +1,8 @@
+{
+  "name": "super-monjed",
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "mongodb": "^7.5.0",
+    "resend": "^6.26.0"
+  }
+}
