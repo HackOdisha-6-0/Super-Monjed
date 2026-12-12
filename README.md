@@ -8,6 +8,7 @@
 **Risk Intelligence · Health Guidance · Human Support**
 
 [![Repository](https://img.shields.io/badge/GitHub-Super_MONJED-181717?style=for-the-badge&logo=github)](https://github.com/HackOdisha-6-0/Super-Monjed)
+[![Live Demo](https://img.shields.io/badge/Live-Demo-2563eb?style=for-the-badge&logo=githubpages&logoColor=white)](https://hackodisha-6-0.github.io/Super-Monjed/)
 [![Healthcare](https://img.shields.io/badge/Feature-Healthcare-0d9488?style=for-the-badge&logo=heart)](https://github.com/HackOdisha-6-0/Super-Monjed#healthcare-page)
 
 </div>
