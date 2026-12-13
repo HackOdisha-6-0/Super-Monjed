@@ -23,7 +23,7 @@ Super MONJED combines the MONJED disaster-resilience platform with healthcare fe
 
 - Independent flood and earthquake risk assessment
 - Zone-specific early-warning decisions
-- Public map access without login or signup
+- Public map, report, and help access — no login or signup for citizens (`/login` redirects straight to `/map`)
 - Community disaster reports and evidence
 - Accessibility-aware assistance and volunteer matching
 - Rescue robot command and digital-twin workflows
@@ -32,7 +32,7 @@ Super MONJED combines the MONJED disaster-resilience platform with healthcare fe
 - Malaria, mpox, cholera, schistosomiasis, and tuberculosis protocol summaries
 - Red-flag warnings and African emergency numbers
 - Doctor, prescription, pharmacy, laboratory, radiology, maternal, and child-care service cards
-- JWT authentication and OTP verification
+- JWT authentication and OTP verification for volunteer and staff accounts only
 - Parallel agent-swarm mission control at `/swarm`
 
 ## Technology Stack

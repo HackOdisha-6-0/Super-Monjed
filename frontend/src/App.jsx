@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider } from "./lib/auth.jsx";
 import { ThemeProvider } from "./lib/theme.jsx";
@@ -5,28 +6,34 @@ import { NavLoadProvider } from "./components/PageLoader.jsx";
 import AppLayout from "./components/AppLayout.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import Landing from "./pages/Landing.jsx";
-import MapPage from "./pages/Map.jsx";
-import ReportPage from "./pages/Report.jsx";
-import HelpPage from "./pages/Help.jsx";
-import TrendsPage from "./pages/Trends.jsx";
-import LoginPage from "./pages/Login.jsx";
-import AboutPage from "./pages/About.jsx";
-import ContactPage from "./pages/Contact.jsx";
-import VolunteerAuthPage from "./pages/Volunteer.jsx";
-import VolunteerDashboardPage from "./pages/VolunteerDashboard.jsx";
-import AdminLoginPage from "./pages/AdminLogin.jsx";
-import AdminPage from "./pages/Admin.jsx";
-import RescueRobotPage from "./pages/RescueRobot.jsx";
-import HealthcarePage from "./pages/Healthcare.jsx";
-import SwarmPage from "./pages/Swarm.jsx";
-import NotFoundPage from "./pages/NotFound.jsx";
 import SwarmBeacon from "./components/SwarmBeacon.jsx";
+const MapPage = lazy(() => import("./pages/Map.jsx"));
+const ReportPage = lazy(() => import("./pages/Report.jsx"));
+const HelpPage = lazy(() => import("./pages/Help.jsx"));
+const TrendsPage = lazy(() => import("./pages/Trends.jsx"));
+const AboutPage = lazy(() => import("./pages/About.jsx"));
+const ContactPage = lazy(() => import("./pages/Contact.jsx"));
+const VolunteerAuthPage = lazy(() => import("./pages/Volunteer.jsx"));
+const VolunteerDashboardPage = lazy(() => import("./pages/VolunteerDashboard.jsx"));
+const AdminLoginPage = lazy(() => import("./pages/AdminLogin.jsx"));
+const AdminPage = lazy(() => import("./pages/Admin.jsx"));
+const RescueRobotPage = lazy(() => import("./pages/RescueRobot.jsx"));
+const HealthcarePage = lazy(() => import("./pages/Healthcare.jsx"));
+const SwarmPage = lazy(() => import("./pages/Swarm.jsx"));
+const NotFoundPage = lazy(() => import("./pages/NotFound.jsx"));
 
 export default function App() {
   return (
     <ThemeProvider>
       <AuthProvider>
         <NavLoadProvider>
+          <Suspense
+            fallback={
+              <div className="min-h-screen bg-night text-mist grid place-items-center text-sm">
+                Loading…
+              </div>
+            }
+          >
           <Routes>
             <Route path="/" element={<Landing />} />
 
@@ -48,7 +55,8 @@ export default function App() {
             <Route element={<AppLayout />}>
               <Route path="/about" element={<AboutPage />} />
               <Route path="/contact" element={<ContactPage />} />
-              <Route path="/login" element={<LoginPage />} />
+              {/* Member login/signup removed: everyone goes straight to the public map */}
+              <Route path="/login" element={<Navigate to="/map" replace />} />
               <Route path="/volunteer" element={<VolunteerAuthPage />} />
               <Route path="/admin/login" element={<AdminLoginPage />} />
 
@@ -69,6 +77,7 @@ export default function App() {
               <Route path="*" element={<NotFoundPage />} />
             </Route>
           </Routes>
+          </Suspense>
           <SwarmBeacon />
         </NavLoadProvider>
       </AuthProvider>

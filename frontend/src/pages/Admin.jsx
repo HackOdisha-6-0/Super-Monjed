@@ -930,7 +930,7 @@ export default function AdminPage() {
             {users.length === 0 && (
               <p className="text-sm text-slate p-8 text-center border-t border-line">
                 No signed-up users yet (or Mongo is unavailable). Citizen
-                signups from /login appear here.
+                accounts are no longer required — the map and help tools are open to everyone.
               </p>
             )}
             {users.map((u) => (

@@ -474,7 +474,7 @@ export default function DashboardShell({
                       className="w-full px-3.5 py-2.5 text-left text-sm hover:bg-raised flex items-center gap-2"
                       onClick={() => {
                         setUserMenu(false);
-                        navigate("/login");
+                        navigate("/volunteer");
                       }}
                     >
                       <UserRound size={15} className="text-amber" />

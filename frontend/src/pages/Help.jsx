@@ -234,8 +234,8 @@ export default function HelpPage() {
             </p>
           )}
           <div className="mt-6 flex flex-wrap gap-4">
-            <Link to={session?.access_token ? "/map" : "/"} className="inline-flex items-center gap-1.5 text-sm text-amber hover:underline">
-              {session?.access_token ? "Back to map" : "Back to home"} <ArrowRight size={14} />
+            <Link to="/map" className="inline-flex items-center gap-1.5 text-sm text-amber hover:underline">
+              Back to map <ArrowRight size={14} />
             </Link>
           </div>
         </div>

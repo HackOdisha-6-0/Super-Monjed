@@ -216,6 +216,10 @@ def test_situation_context_is_attached_to_flood_assessment(
     request = SimpleNamespace(
         zone_id="ZONE-1",
         country="Egypt",
+        rainfall_1h_mm=0.0,
+        rainfall_24h_mm=0.0,
+        previous_rainfall_24h_mm=0.0,
+        data_age_minutes=0,
         latitude=30.0,
         longitude=31.0,
     )

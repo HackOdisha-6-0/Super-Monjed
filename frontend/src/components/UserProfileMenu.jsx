@@ -438,7 +438,7 @@ export default function UserProfileMenu() {
         >
           <Avatar session={session} size={30} />
           <span className="hidden sm:block text-sm font-medium max-w-[120px] truncate">
-            {session?.name || "Sign in"}
+            {session?.name || "Responders"}
           </span>
           <ChevronDown size={14} className="text-slate" />
         </button>
@@ -474,19 +474,8 @@ export default function UserProfileMenu() {
             ) : (
               <>
                 <p className="px-3.5 pt-1.5 pb-1 font-mono text-[10px] tracking-[0.14em] text-slate uppercase">
-                  Sign in as
+                  Responders
                 </p>
-                <button
-                  type="button"
-                  className="w-full px-3.5 py-2.5 text-left text-sm hover:bg-raised flex items-center gap-2"
-                  onClick={() => {
-                    setOpen(false);
-                    navigate("/login");
-                  }}
-                >
-                  <LogIn size={15} className="text-amber" />
-                  Member
-                </button>
                 <button
                   type="button"
                   className="w-full px-3.5 py-2.5 text-left text-sm hover:bg-raised flex items-center gap-2"

@@ -6,6 +6,6 @@ export default defineConfig({
   base: "/Super-Monjed/",
   plugins: [react(), tailwindcss()],
   build: {
-    chunkSizeWarningLimit: 1500,
+    chunkSizeWarningLimit: 700,
   },
 });

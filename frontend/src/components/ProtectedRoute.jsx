@@ -10,7 +10,7 @@ import { useAuth } from "../lib/auth.jsx";
 export default function ProtectedRoute({
   role,
   roles,
-  loginTo = "/login",
+  loginTo = "/volunteer",
 }) {
   const { session } = useAuth();
   const location = useLocation();

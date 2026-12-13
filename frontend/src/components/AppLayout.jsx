@@ -1,5 +1,5 @@
 import { Outlet, Link, NavLink, useLocation } from "react-router-dom";
-import { LogIn, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useState } from "react";
 import { useAuth } from "../lib/auth.jsx";
 import MonjedLogo from "./MonjedLogo.jsx";
@@ -19,7 +19,6 @@ const MEMBER_NAV = [
 ];
 
 const AUTH_PATHS = [
-  "/login",
   "/volunteer",
   "/admin/login",
   "/about",
@@ -28,7 +27,6 @@ const AUTH_PATHS = [
 
 /** Pages where the Map link should not appear in the navbar. */
 const HIDE_MAP_PATHS = [
-  "/login",
   "/volunteer",
   "/admin/login",
   "/about",
@@ -48,36 +46,19 @@ export default function AppLayout() {
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const onHelp = location.pathname.startsWith("/help");
-
   const hideMap = HIDE_MAP_PATHS.some(
     (p) =>
       location.pathname === p || location.pathname.startsWith(`${p}/`)
   );
 
-  const showMemberLinks =
-    isSignedIn &&
-    (session?.role === "user" ||
-      session?.role === "citizen" ||
-      location.pathname.startsWith("/report") ||
-      location.pathname.startsWith("/help") ||
-      location.pathname.startsWith("/trends"));
-
-  let navLinks = showMemberLinks
-    ? [...PUBLIC_NAV, ...MEMBER_NAV]
-    : [...PUBLIC_NAV];
+  // Report / Request help / Trends are open to everyone — no account needed.
+  let navLinks = [...PUBLIC_NAV, ...MEMBER_NAV];
 
   if (hideMap) {
     navLinks = navLinks.filter((l) => l.to !== "/map");
   }
 
-  // Signed-out help page: keep focus on requesting help (no Map in nav)
-  if (!isSignedIn && onHelp) {
-    navLinks = navLinks.filter((l) => l.to !== "/map");
-  }
-
   const hideAuthMenu = !isSignedIn && AUTH_PATHS.includes(location.pathname);
-  const simpleSignIn = !isSignedIn && onHelp;
 
   return (
     <div className="min-h-screen bg-night text-bone flex flex-col">
@@ -112,18 +93,7 @@ export default function AppLayout() {
 
             <div className="justify-self-end flex items-center gap-2">
               <ThemeToggle />
-              {simpleSignIn ? (
-                <Link
-                  to="/login"
-                  state={{ from: "/help" }}
-                  className="inline-flex items-center gap-1.5 rounded-md border border-line bg-night/30 px-3 py-1.5 text-sm font-medium text-bone hover:border-amber/40 transition-colors"
-                >
-                  <LogIn size={15} className="text-amber" />
-                  Sign in
-                </Link>
-              ) : (
-                !hideAuthMenu && <UserProfileMenu />
-              )}
+              {!hideAuthMenu && <UserProfileMenu />}
               <button
                 type="button"
                 onClick={() => setMenuOpen((open) => !open)}
