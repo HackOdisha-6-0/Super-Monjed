@@ -206,7 +206,6 @@ export default function MapPage() {
 }, []);
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     loadMapRisk();
   }, [loadMapRisk]);
 
@@ -216,7 +215,6 @@ export default function MapPage() {
   );
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setSelected(homeCountry);
     setFocusedHome(true);
   }, [homeCountry]);

@@ -110,3 +110,14 @@ def create_fleet_unit(payload: FleetUnitRequest):
         }
         fleet.append(unit)
         return unit
+
+
+@router.patch("/tasks/{task_id}")
+def update_task(task_id: str, status: Literal["queued", "executing", "completed", "cancelled"]):
+    with task_lock:
+        for task in tasks:
+            if task["id"] == task_id:
+                task["status"] = status
+                task["updated_at"] = utc_now()
+                return task
+    return {"detail": "Task not found", "status_code": 404}

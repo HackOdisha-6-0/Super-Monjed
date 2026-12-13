@@ -148,7 +148,6 @@ export default function AdminPage() {
   }, []);
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     loadLive();
     const id = setInterval(loadLive, 20000);
     return () => clearInterval(id);

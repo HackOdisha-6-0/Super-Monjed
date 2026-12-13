@@ -23,6 +23,7 @@ Super MONJED combines the MONJED disaster-resilience platform with healthcare fe
 
 - Independent flood and earthquake risk assessment
 - Zone-specific early-warning decisions
+- Public map access without login or signup
 - Community disaster reports and evidence
 - Accessibility-aware assistance and volunteer matching
 - Rescue robot command and digital-twin workflows

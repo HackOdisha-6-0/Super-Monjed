@@ -183,7 +183,6 @@ export default function VolunteerDashboardPage() {
   }, [volunteerId]);
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     refresh();
     const id = setInterval(refresh, 15000);
     return () => clearInterval(id);

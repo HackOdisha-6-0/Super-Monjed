@@ -117,6 +117,7 @@ _default_origins = [
     # Production frontends
     "https://monjed.vercel.app",
     "https://monjed-web.onrender.com",
+    "https://hackodisha-6-0.github.io",
 ]
 
 _extra_origins = os.getenv("CORS_ORIGINS", "")

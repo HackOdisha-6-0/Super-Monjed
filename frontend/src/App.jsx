@@ -22,8 +22,6 @@ import SwarmPage from "./pages/Swarm.jsx";
 import NotFoundPage from "./pages/NotFound.jsx";
 import SwarmBeacon from "./components/SwarmBeacon.jsx";
 
-const MEMBER_ROLES = ["user", "citizen", "volunteer", "admin"];
-
 export default function App() {
   return (
     <ThemeProvider>
@@ -58,12 +56,9 @@ export default function App() {
               <Route path="/help" element={<HelpPage />} />
               <Route path="/healthcare" element={<HealthcarePage />} />
               <Route path="/swarm" element={<SwarmPage />} />
-
-              <Route element={<ProtectedRoute roles={MEMBER_ROLES} />}>
-                <Route path="/map" element={<MapPage />} />
-                <Route path="/report" element={<ReportPage />} />
-                <Route path="/trends" element={<TrendsPage />} />
-              </Route>
+              <Route path="/map" element={<MapPage />} />
+              <Route path="/report" element={<ReportPage />} />
+              <Route path="/trends" element={<TrendsPage />} />
 
               {/* Legacy fleet-map sim → AI rescue robot twin */}
               <Route

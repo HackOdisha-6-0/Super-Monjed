@@ -14,7 +14,6 @@ import {
 import ThemeToggle from "../components/ThemeToggle.jsx";
 import MonjedLogo from "../components/MonjedLogo.jsx";
 import MonjedBot from "../components/MonjedBot.jsx";
-import { useAuth } from "../lib/auth.jsx";
 
 const AFRICA_CLIP =
   "polygon(36.7% 2.9%, 50% 4.4%, 63.3% 11.8%, 71.7% 20.6%, 85% 27.9%, 76.7% 38.2%, 71.7% 47.1%, 66.7% 55.9%, 65% 67.6%, 58.3% 79.4%, 50% 91.2%, 43.3% 98.5%, 36.7% 91.2%, 31.7% 79.4%, 26.7% 67.6%, 23.3% 55.9%, 18.3% 44.1%, 13.3% 35.3%, 18.3% 27.9%, 25% 20.6%, 23.3% 11.8%, 30% 5.9%)";
@@ -233,9 +232,8 @@ const NAV = [
 ];
 
 export default function Landing() {
-  const { isSignedIn } = useAuth();
-  const mapTo = isSignedIn ? "/map" : "/login";
-  const mapState = isSignedIn ? undefined : { from: "/map" };
+  const mapTo = "/map";
+  const mapState = undefined;
   const reduced = useReducedMotion();
   const [menuOpen, setMenuOpen] = useState(false);
   const [alertLang, setAlertLang] = useState("EN");

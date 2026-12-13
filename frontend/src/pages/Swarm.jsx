@@ -55,9 +55,26 @@ export default function SwarmPage() {
   }
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    loadSwarm();
+    const timer = window.setTimeout(loadSwarm, 0);
+    return () => window.clearTimeout(timer);
   }, []);
+
+  async function updateTask(taskId, status) {
+    try {
+      const updated = await request(`/swarm/tasks/${taskId}?status=${status}`, {
+        method: "PATCH",
+      });
+      setTasks((current) =>
+        current.map((task) => (task.id === taskId ? updated : task))
+      );
+    } catch {
+      setTasks((current) =>
+        current.map((task) =>
+          task.id === taskId ? { ...task, status } : task
+        )
+      );
+    }
+  }
 
   async function submitTask(event) {
     event.preventDefault();
@@ -65,6 +82,7 @@ export default function SwarmPage() {
       setError("Enter a task title and objective.");
       return;
     }
+
     setBusy(true);
     setError("");
     try {
@@ -249,7 +267,28 @@ export default function SwarmPage() {
                     <h3 className="mt-1 font-display font-bold">{task.title}</h3>
                     <p className="mt-2 text-sm text-slate">{task.objective}</p>
                   </div>
-                  <CheckCircle2 size={18} className="shrink-0 text-teal" />
+                  <div className="shrink-0 text-right">
+                    {task.status === "completed" ? (
+                      <CheckCircle2 size={18} className="ml-auto text-teal" />
+                    ) : (
+                      <div className="flex gap-1">
+                        <button
+                          type="button"
+                          onClick={() => updateTask(task.id, "completed")}
+                          className="rounded-md border border-teal/30 px-2 py-1 text-[10px] font-semibold text-teal"
+                        >
+                          Complete
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => updateTask(task.id, "cancelled")}
+                          className="rounded-md border border-line px-2 py-1 text-[10px] text-slate"
+                        >
+                          Cancel
+                        </button>
+                      </div>
+                    )}
+                  </div>
                 </div>
               </article>
             ))}

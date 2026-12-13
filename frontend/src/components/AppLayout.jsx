@@ -1,6 +1,6 @@
 import { Outlet, Link, NavLink, useLocation } from "react-router-dom";
 import { LogIn, Menu, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useAuth } from "../lib/auth.jsx";
 import MonjedLogo from "./MonjedLogo.jsx";
 import BackNav from "./BackNav.jsx";
@@ -47,12 +47,6 @@ export default function AppLayout() {
   const { session, isSignedIn } = useAuth();
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
-
-  useEffect(() => {
-    // The menu is closed in a macrotask because this effect synchronizes an external route change.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setMenuOpen(false);
-  }, [location.pathname]);
 
   const onHelp = location.pathname.startsWith("/help");
 
