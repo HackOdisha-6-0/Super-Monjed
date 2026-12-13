@@ -15,6 +15,9 @@ concurrency:
   group: pages
   cancel-in-progress: true
 
+env:
+  PAGE_ARTIFACT_NAME: super-monjed-pages-${{ github.run_id }}-${{ github.run_attempt }}
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -22,7 +25,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 24
           cache: npm
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
@@ -32,8 +35,11 @@ jobs:
       - uses: actions/configure-pages@v6
       - name: Remove previous Pages artifacts
         uses: actions/github-script@v9
+        env:
+          PAGE_ARTIFACT_NAME: ${{ env.PAGE_ARTIFACT_NAME }}
         with:
           script: |
+            const name = process.env.PAGE_ARTIFACT_NAME;
             const artifacts = await github.paginate(
               github.rest.actions.listWorkflowRunArtifacts,
               {
@@ -44,7 +50,7 @@ jobs:
             );
 
             for (const artifact of artifacts) {
-              if (artifact.name === "super-monjed-pages") {
+              if (artifact.name === name) {
                 await github.rest.actions.deleteArtifact({
                   owner: context.repo.owner,
                   repo: context.repo.repo,
@@ -54,7 +60,7 @@ jobs:
             }
       - uses: actions/upload-pages-artifact@v5
         with:
-          name: super-monjed-pages
+          name: ${{ env.PAGE_ARTIFACT_NAME }}
           path: frontend/dist
 
   deploy:
@@ -68,4 +74,4 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v5
         with:
-          artifact_name: super-monjed-pages
+          artifact_name: ${{ env.PAGE_ARTIFACT_NAME }}
