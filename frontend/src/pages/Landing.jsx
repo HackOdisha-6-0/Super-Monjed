@@ -253,7 +253,7 @@ export default function Landing() {
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <div className="flex h-16 items-center justify-between gap-4">
             <a href="#top" className="shrink-0">
-              <MonjedLogo size="sm" tone="dark" />
+              <MonjedLogo size="sm" tone="dark" superBrand />
             </a>
             <nav className="hidden md:flex items-center gap-7 text-sm text-mist">
               {NAV.map((l) => (

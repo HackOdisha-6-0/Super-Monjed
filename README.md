@@ -135,6 +135,7 @@ Super MONJED now includes installable Chrome and VS Code swarm clients:
 - `extensions/chrome` — Manifest V3 browser popup for live API status and mission launch
 - `extensions/vscode` — VS Code commands for mission creation, status checks, and dashboard access
 - Live `/swarm/fleet` API for connected robots, drones, volunteers, and medical units
+- Global swarm beacon across every Super-Monjed page
 
 See [the extension setup guide](./extensions/README.md).
 

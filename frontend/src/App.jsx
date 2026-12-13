@@ -20,6 +20,7 @@ import RescueRobotPage from "./pages/RescueRobot.jsx";
 import HealthcarePage from "./pages/Healthcare.jsx";
 import SwarmPage from "./pages/Swarm.jsx";
 import NotFoundPage from "./pages/NotFound.jsx";
+import SwarmBeacon from "./components/SwarmBeacon.jsx";
 
 const MEMBER_ROLES = ["user", "citizen", "volunteer", "admin"];
 
@@ -73,6 +74,7 @@ export default function App() {
               <Route path="*" element={<NotFoundPage />} />
             </Route>
           </Routes>
+          <SwarmBeacon />
         </NavLoadProvider>
       </AuthProvider>
     </ThemeProvider>
