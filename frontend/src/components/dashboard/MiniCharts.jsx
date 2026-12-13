@@ -3,7 +3,6 @@
 export function DonutChart({ segments, size = 132, thickness = 18, centerLabel, centerValue }) {
   const r = (size - thickness) / 2;
   const c = 2 * Math.PI * r;
-  let offset = 0;
   const total = segments.reduce((s, seg) => s + seg.value, 0) || 1;
 
   return (
@@ -18,9 +17,12 @@ export function DonutChart({ segments, size = 132, thickness = 18, centerLabel, 
           strokeWidth={thickness}
           className="text-line"
         />
-        {segments.map((seg) => {
+        {segments.map((seg, index) => {
           const len = (seg.value / total) * c;
           const dash = `${len} ${c - len}`;
+          const offset = segments
+            .slice(0, index)
+            .reduce((sum, item) => sum + (item.value / total) * c, 0);
           const el = (
             <circle
               key={seg.label}
@@ -35,7 +37,6 @@ export function DonutChart({ segments, size = 132, thickness = 18, centerLabel, 
               strokeLinecap="butt"
             />
           );
-          offset += len;
           return el;
         })}
       </svg>

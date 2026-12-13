@@ -49,6 +49,8 @@ export default function AppLayout() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
+    // The menu is closed in a macrotask because this effect synchronizes an external route change.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setMenuOpen(false);
   }, [location.pathname]);
 

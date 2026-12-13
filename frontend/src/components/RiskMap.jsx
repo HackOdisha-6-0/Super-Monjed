@@ -9,6 +9,7 @@ import {
 } from "react-leaflet";
 import { feature } from "topojson-client";
 import { useTheme } from "../lib/theme.jsx";
+import { riskColor } from "../lib/riskColors.js";
 import "leaflet/dist/leaflet.css";
 
 const GEO_URL =
@@ -29,16 +30,6 @@ const ISO_TO_CODE = {
   729: "SD",
   180: "CD",
 };
-
-const RISK_COLOR = {
-  high: "#e11d48",
-  medium: "#f59e0b",
-  low: "#0d9488",
-};
-
-function riskColor(level) {
-  return RISK_COLOR[level] ?? "#94a3b8";
-}
 
 function FlyToSelected({ country }) {
   const map = useMap();
@@ -219,4 +210,3 @@ export default function RiskMap({
   );
 }
 
-export { riskColor, RISK_COLOR };

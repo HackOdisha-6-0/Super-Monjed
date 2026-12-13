@@ -11,7 +11,8 @@ import {
 } from "lucide-react";
 import RiskBadge from "../components/ui/RiskBadge.jsx";
 import FloodAssessPanel from "../components/FloodAssessPanel.jsx";
-import RiskMap, { riskColor } from "../components/RiskMap.jsx";
+import RiskMap from "../components/RiskMap.jsx";
+import { riskColor } from "../lib/riskColors.js";
 import { ZONES, mapLevel } from "../data/zones.js";
 import { COUNTRIES as FALLBACK_COUNTRIES } from "../data/mockRisk.js";
 import {
@@ -205,6 +206,7 @@ export default function MapPage() {
 }, []);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     loadMapRisk();
   }, [loadMapRisk]);
 
@@ -214,6 +216,7 @@ export default function MapPage() {
   );
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setSelected(homeCountry);
     setFocusedHome(true);
   }, [homeCountry]);

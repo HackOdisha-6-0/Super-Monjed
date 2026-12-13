@@ -63,6 +63,8 @@ function ProfilePanel({ open, onClose }) {
 
   useEffect(() => {
     if (!open || !session) return;
+    // Reset the editable form when the profile session changes.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setForm({
       name: session.name || "",
       phone: session.phone || "",

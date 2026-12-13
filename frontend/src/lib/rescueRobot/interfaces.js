@@ -63,7 +63,7 @@ export const ARM_COMMANDS = Object.freeze([
  */
 export class MotorInterface {
   /** @param {MotorCommand} _cmd */
-  setVelocity(_cmd) {
+  setVelocity() {
     throw new Error("MotorInterface.setVelocity not implemented");
   }
   /** @returns {Pose2D} */
@@ -92,7 +92,7 @@ export class SensorInterface {
  */
 export class ArmInterface {
   /** @param {string} _command @param {object} [_params] */
-  async execute(_command, _params = {}) {
+  async execute() {
     throw new Error("ArmInterface.execute not implemented");
   }
   /** @returns {ArmJoints} */
@@ -111,7 +111,7 @@ export class ArmInterface {
  */
 export class TelemetryInterface {
   /** @param {object} _frame */
-  publish(_frame) {
+  publish() {
     throw new Error("TelemetryInterface.publish not implemented");
   }
 }
@@ -121,10 +121,10 @@ export class TelemetryInterface {
  * @interface
  */
 export class MissionInterface {
-  create(_spec) {
+  create() {
     throw new Error("MissionInterface.create not implemented");
   }
-  dispatch(_missionId) {
+  dispatch() {
     throw new Error("MissionInterface.dispatch not implemented");
   }
   pause() {

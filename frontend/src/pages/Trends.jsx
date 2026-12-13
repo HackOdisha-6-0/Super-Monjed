@@ -45,8 +45,6 @@ function buildTrendsFromSnapshots(snapshots) {
         floodScore: 0,
         quakeScore: 0,
         rainfall: 0,
-        _hasFlood: false,
-        _hasQuake: false,
       });
     }
     const row = byDay.get(key);
@@ -55,7 +53,6 @@ function buildTrendsFromSnapshots(snapshots) {
     const hazard = String(snap.hazard || "").toLowerCase();
     if (hazard.includes("flood")) {
       row.floodScore = Math.max(row.floodScore, score);
-      row._hasFlood = true;
       const rain =
         snap.rainfall_24h_mm ??
         snap.rainfall ??
@@ -65,13 +62,12 @@ function buildTrendsFromSnapshots(snapshots) {
       }
     } else if (hazard.includes("earthquake") || hazard.includes("quake")) {
       row.quakeScore = Math.max(row.quakeScore, score);
-      row._hasQuake = true;
     }
   }
 
-  let series = [...byDay.values()]
-    .map(({ _hasFlood, _hasQuake, ...rest }) => rest)
-    .sort((a, b) => String(a.day).localeCompare(String(b.day)));
+  let series = [...byDay.values()].sort((a, b) =>
+    String(a.day).localeCompare(String(b.day))
+  );
 
   // Fallback: chronological last-N flood vs quake if date grouping is sparse
   if (series.length < 2) {
