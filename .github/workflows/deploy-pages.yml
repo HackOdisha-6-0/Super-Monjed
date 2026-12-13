@@ -44,7 +44,7 @@ jobs:
             );
 
             for (const artifact of artifacts) {
-              if (artifact.name === "github-pages") {
+              if (artifact.name === "super-monjed-pages") {
                 await github.rest.actions.deleteArtifact({
                   owner: context.repo.owner,
                   repo: context.repo.repo,
@@ -54,6 +54,7 @@ jobs:
             }
       - uses: actions/upload-pages-artifact@v3
         with:
+          name: super-monjed-pages
           path: frontend/dist
 
   deploy:
@@ -66,3 +67,5 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: super-monjed-pages
