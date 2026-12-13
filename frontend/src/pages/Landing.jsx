@@ -224,6 +224,7 @@ const FAQ = [
 ];
 
 const NAV = [
+  { to: "/map", label: "Map" },
   { to: "/healthcare", label: "Healthcare" },
   { to: "/swarm", label: "Swarm" },
   { to: "/about", label: "About us" },
